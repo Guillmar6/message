@@ -10,32 +10,74 @@
   <title><%= title %></title>
 </head>
 <body>
+  <img class="pics" src="/images/fingerHeart.jpg" alt="">
+  <img class="pics" src="/images/pic1.jpg" alt="">
+  <img class="pics" src="/images/pic2.jpg" alt="">
+  <img class="pics" src="/images/pic3.jpg" alt="">
   <audio id="backMusic" src="/audios/back.mp3" loop preload="auto"></audio>
-  <img src="/images/background.jfif" alt="">
-  <button id="playBtn">Play music</button>
-  <button id="stopBtn">Stop music</button>
+  <img id="back" src="/images/background.jfif" alt="">
+  <div id="btnContainer">
+    <button id="playBtn">Play music</button>
+    <button id="stopBtn">Stop music</button>
+  </div>
   <div id="messageContainer">
     <div id="messageChild">
-      <p>Sobrang mahal kita</p>
+      <p>
+        Thank you sa lahat, andami na nating naging memories kaya sobrang sakit,
+        akala ko ikaw na magiging asawa ko, akala ko ikaw na makakasama ko sa pagbuo ng pamilya,
+        akala ko ikaw na makakasama ko sa pagtanda. <br>
+        Andaming mga bagay na nasanay akong kasama ka, wala nako susundin, wala nakong kasama tuwing linggo,
+        wala nakong makakasama sa mga okasyon tulad ng pasko at new year, wala nakong babatiin ng goodmorning at goodnight. <br>
+        Sorry kung mas pinili kong tapusin, hindi ko kase talaga matanggap ng nagawa mokong lokohin eh, sorry,
+        sana makahanap ka ng lalaking hinahanap mo, yung tipong hindi kana matutukso sa iba. <br>
+        Salamat sa lahat ha, baka hindi lang talaga tayo para sa isa't isa. <br><br>
+        I Love You.
+      </p>
     </div>
   </div>
 </body>
 </html>
 <style>
-  #playBtn {
+  .pics {
+    width: 100px;
     position: fixed;
+  }
+  .pics:nth-child(1) {
+    left: 10px;
+    top: 10px;
+    transform: rotate(-25deg);
+  }
+  .pics:nth-child(2) {
+    left: 10px;
+    bottom: 10px;
+    transform: rotate(-25deg);
+  }
+  .pics:nth-child(3) {
+    right: 10px;
+    top: 10px;
+    transform: rotate(25deg);
+  }
+  .pics:nth-child(4) {
+    right: 10px;
+    bottom: 10px;
+    transform: rotate(25deg);
+  }
+  #btnContainer {
+    position: fixed;
+    justify-self: center;
+  }
+  #playBtn {
     width: 70px;
     height: 60px;
     border-radius: 20px;
   }
   #stopBtn {
     left: 75px;
-    position: fixed;
     width: 70px;
     height: 60px;
     border-radius: 20px;
   }
-  img {
+  #back {
     width: 100vw;
     height: 100vh;
     position: fixed;
