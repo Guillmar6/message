@@ -16,20 +16,17 @@
   <img class="pics" src="/images/pic3.jpg" alt="">
   <audio id="backMusic" src="/audios/back.mp3" loop preload="auto"></audio>
   <img id="back" src="/images/background.jfif" alt="">
-  <div id="btnContainer">
-    <button id="playBtn">Play music</button>
-    <button id="stopBtn">Stop music</button>
-  </div>
   <div id="messageContainer">
     <div id="messageChild">
-      <p>
+      <button id="playBtn">Click to read</button>
+      <p id="text">
         Thank you sa lahat, andami na nating naging memories kaya sobrang sakit,
         akala ko ikaw na magiging asawa ko, akala ko ikaw na makakasama ko sa pagbuo ng pamilya,
         akala ko ikaw na makakasama ko sa pagtanda. <br>
         Andaming mga bagay na nasanay akong kasama ka, wala nako susundin, wala nakong kasama tuwing linggo,
         wala nakong makakasama sa mga okasyon tulad ng pasko at new year, wala nakong babatiin ng goodmorning at goodnight. <br>
         Mami-miss kita ng sobra, mamimiss ko ung biruan natin, ung tawanan natin. <br><br>
-        Sorry kung mas pinili kong tapusin, hindi ko kase talaga matanggap ng nagawa mokong lokohin eh, sorry,
+        Sorry kung mas pinili kong tapusin, hindi ko kase talaga matanggap na nagawa mokong lokohin eh, sorry,
         sana makahanap ka ng lalaking hinahanap mo, yung tipong hindi kana matutukso sa iba. <br>
         Salamat sa lahat ha, baka hindi lang talaga tayo para sa isa't isa. <br><br>
         I Love You.
@@ -39,6 +36,9 @@
 </body>
 </html>
 <style>
+  p {
+    display: none;
+  }
   .pics {
     width: 100px;
     position: fixed;
@@ -97,6 +97,9 @@
     width: 70%;
     height: 55%;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   p {
     font-family: 'Caveat';
@@ -108,6 +111,7 @@
   const backMusic = document.getElementById('backMusic');
   const playBtn = document.getElementById('playBtn');
   const stopBtn = document.getElementById('stopBtn');
+  const text = document.getElementById('text');
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   var vol = 0;
   var p = '';
@@ -128,6 +132,8 @@
   }
   playBtn.addEventListener('click', () => { 
     music();
+    text.style.display = 'block';
+    playBtn.style.display = 'none';
   });
   stopBtn.addEventListener('click', () => {
     backMusic.pause();
