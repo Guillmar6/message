@@ -1,11 +1,92 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/stylesheets/reset.css">
+  <title><%= title %></title>
+</head>
+<body>
+  <audio id="backMusic" src="/audios/back.mp3" loop preload="auto"></audio>
+  <img src="/images/background.jfif" alt="">
+  <button id="playBtn">Play music</button>
+  <button id="stopBtn">Stop music</button>
+  <div id="messageContainer">
+    <div id="messageChild">
+      <p>Sobrang mahal kita</p>
+    </div>
+  </div>
+</body>
 </html>
+<style>
+  #playBtn {
+    position: fixed;
+    width: 70px;
+    height: 60px;
+    border-radius: 20px;
+  }
+  #stopBtn {
+    left: 75px;
+    position: fixed;
+    width: 70px;
+    height: 60px;
+    border-radius: 20px;
+  }
+  img {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    z-index: -5;
+  }
+  #messageContainer {
+    padding-top: 30px;
+    width: 100vw;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  #messageChild {
+    width: 70%;
+    height: 55%;
+    overflow-y: auto;
+  }
+  p {
+    font-family: 'Caveat';
+    font-weight: 400 !important;
+    font-size: 1.5rem;
+  }
+</style>
+<script>
+  const backMusic = document.getElementById('backMusic');
+  const playBtn = document.getElementById('playBtn');
+  const stopBtn = document.getElementById('stopBtn');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  var vol = 0;
+  var p = '';
+  backMusic.volume = vol;
+  async function music() {
+    try {
+      await backMusic.play();
+    } catch(error) {
+      console.error(error);
+    }
+    await wait(5000);
+    while(vol < 0.3) {
+      backMusic.volume = vol;
+      await wait(100);
+      vol += 0.003;
+      console.log(vol)
+    }
+  }
+  playBtn.addEventListener('click', () => { 
+    music();
+  });
+  stopBtn.addEventListener('click', () => {
+    backMusic.pause();
+  });
+</script>

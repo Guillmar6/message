@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stylesheets/reset.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap" rel="stylesheet"/>
+    <title><%= title %></title>
+</head>
+<body>
+    <img src="/images/background.jfif" alt="">
+    <div id="messageContainer">
+        <div id="messageChild">
+            <p>Enter mo date kung kailan moko sinagot</p>
+            <input type="date" id="passInput">
+            <button id="enterBtn">Enter</button>
+        </div>
+    </div>
+</body>
+</html>
+<style>
+    img {
+        width: 100vw;
+        height: 100vh;
+        position: fixed;
+        z-index: -5;
+    }
+    #messageContainer {
+        padding-top: 30px;
+        width: 100vw;
+        height: 90vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    #messageChild {
+        width: 70%;
+        height: 55%;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    p {
+        font-family: 'Caveat';
+        font-weight: 400 !important;
+        font-size: 1.5rem;
+    }
+    input {
+        width: 80%;
+        height: 50px;
+        border: 2px solid grey;
+        border-radius: 10px;
+        padding-left: 20px;
+        padding-right: 20px;
+        font-size: 1.5rem;
+    }
+    button {
+        width: 100px;
+        border: 2px solid grey;
+        border-radius: 10px;
+    }
+</style>
+<script>
+    const pass = '2023-05-26';
+    const val = document.getElementById('passInput');
+    const enterBtn = document.getElementById('enterBtn');
+    function passFunc() {
+        if(pass === val.value) {
+            window.location.href = `/message?pass=${pass}`;
+        } else { alert('Incorrect') }
+    }
+    enterBtn.addEventListener('click', () => {
+        passFunc();
+    });
+</script>
