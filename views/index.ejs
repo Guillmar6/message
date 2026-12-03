@@ -123,7 +123,7 @@
       console.error(error);
     }
     await wait(5000);
-    while(vol < 0.3) {
+    while(vol < 1.0) {
       backMusic.volume = vol;
       await wait(100);
       vol += 0.003;
